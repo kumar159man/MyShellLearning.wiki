@@ -17,3 +17,11 @@
 /usr/bin/dash
 </pre>
 
+### How to get path of Bash
+`which bash`
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ which bash
+/usr/bin/bash
+</pre>
+
+
+
