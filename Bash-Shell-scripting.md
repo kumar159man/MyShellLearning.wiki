@@ -100,9 +100,44 @@ hfdsa: command not found
 </pre>
 
 
+## ECHO command
+echo is used to display/print in shell scripting
 
+### echo for displaying a string
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/docKerFile</b></font>$ echo &quot;Hello&quot;
+Hello
+</pre>
 
+### echo for running command
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/docKerFile</b></font>$ echo &quot;$(ls)&quot;
+Dockerfile
+dockerfileforCustomNginx
+err.txt
+nodeApp
+output.txt
+StaticWebsite
+t1.txt
+t2.txt
+</pre>
 
+### echo with variable
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/docKerFile</b></font>$ echo $PATH
+/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+</pre>
+
+### echo with -n flag
+n flag will not take the pointer in the new line
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/docKerFile</b></font>$ echo $PATH
+/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+</pre>
+
+### echo with -e flag
+-e flag is used if we have \n,\b , \t etc
+
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/docKerFile</b></font>$ echo -e &quot;Hello this is first line\nThis is second line&quot;
+Hello this is first line
+This is second line
+</pre>
 
 
 
