@@ -94,7 +94,7 @@ echo &quot;Value of x is $x&quot;
 echo &quot;Value of y is $y&quot;
 echo &quot;Value of dog is $dog&quot;
 </pre>
-
+*source* and *. * is used to access the variable in the shell script from another file
 Output
 <pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ ./third.sh
 Hello this is my first shell script
@@ -136,4 +136,9 @@ Try &apos;ls --help&apos; for more information.
 2
 </pre>
 
-
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ ls
+<font color="#4E9A06"><b>first.sh</b></font>  <font color="#4E9A06"><b>second.sh</b></font>  <font color="#4E9A06"><b>third.sh</b></font>  variables.txt
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ exit_status=$?
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ echo &quot;$exit_status&quot;
+0
+</pre>
