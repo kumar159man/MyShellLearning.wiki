@@ -103,6 +103,37 @@ Value of y is 20
 Value of dog is Chelsea
 </pre>
 
+### Storing exit status in a variable
+In Linux execution of command returns an exit code . exit code ranges from 0-255. 
+Through `$?`we can get exit status
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ ls
+<font color="#4E9A06"><b>first.sh</b></font>  <font color="#4E9A06"><b>second.sh</b></font>  <font color="#4E9A06"><b>third.sh</b></font>  variables.txt
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ echo $?
+0
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ lddf
 
+Command &apos;lddf&apos; not found, did you mean:
+
+  command &apos;ldd&apos; from deb libc-bin (2.31-0ubuntu9)
+  command &apos;ldrdf&apos; from deb nasm (2.14.02-1)
+
+Try: sudo apt install &lt;deb name&gt;
+
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ echo $?
+127
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ ls -ltr
+total 16
+-rwxrwxr-x 1 myubuntu myubuntu  27 Jul  1 21:01 <font color="#4E9A06"><b>second.sh</b></font>
+-rw-rw-r-- 1 myubuntu myubuntu  10 Jul  1 21:08 variables.txt
+-rwxrwxr-x 1 myubuntu myubuntu  74 Jul  1 21:13 <font color="#4E9A06"><b>first.sh</b></font>
+-rwxrwxr-x 1 myubuntu myubuntu 128 Jul  1 21:17 <font color="#4E9A06"><b>third.sh</b></font>
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ echo $?
+0
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ ls -xyz
+ls: invalid option -- &apos;y&apos;
+Try &apos;ls --help&apos; for more information.
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ echo $?
+2
+</pre>
 
 
