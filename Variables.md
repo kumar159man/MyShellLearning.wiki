@@ -70,3 +70,39 @@ Lets create second.sh shell script and invoke first.sh from it
 ./{path of the shell script} should be placed in the shell script. Now Let's run 
 <pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ ./second.sh 
 Hello this is my first shell script</pre>
+
+
+### Accessing variables from other shell script or file
+Lets create a file and have variables x and y
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ cat variables.txt 
+x=18
+y=20
+</pre>
+Also let's create another variable in a shell script
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ cat first.sh 
+#!/usr/bin/bash
+echo &quot;Hello this is my first shell script&quot;
+dog=&quot;Chelsea&quot; 
+</pre>
+
+Content of shell script where we are accesing variables from a file
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ cat third.sh 
+#!/usr/bin/bash
+source ./variables.txt
+. ./first.sh
+echo &quot;Value of x is $x&quot;
+echo &quot;Value of y is $y&quot;
+echo &quot;Value of dog is $dog&quot;
+</pre>
+
+Output
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ ./third.sh
+Hello this is my first shell script
+Value of x is 18
+Value of y is 20
+Value of dog is Chelsea
+</pre>
+
+
+
+
