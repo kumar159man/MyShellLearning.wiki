@@ -94,7 +94,7 @@ echo &quot;Value of x is $x&quot;
 echo &quot;Value of y is $y&quot;
 echo &quot;Value of dog is $dog&quot;
 </pre>
-**source** and **. ** is used to access the variable in the shell script from another file
+**source** and .  is used to access the variable in the shell script from another file
 Output
 <pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ ./third.sh
 Hello this is my first shell script
