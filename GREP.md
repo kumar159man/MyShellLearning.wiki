@@ -78,5 +78,60 @@ Six <font color="#CC0000"><b>line</b></font> of lines
 Seven <font color="#CC0000"><b>line</b></font> of lines
 <font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ </pre>
 
+### Use of v flag with grep
+v flag is used for displaying lines which doesn't consist the string
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ grep -v &quot;Four&quot; grepUsage.txt 
+One line of lines
+Two line of lines
+Three line of lines
+Five line of lines
+Six line of lines
+Seven line of lines
+End of lines of lines
+</pre>
 
+### Use of o flag with grep
+o flag is used for displaying the string
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ grep -o &quot;Four&quot; grepUsage.txt 
+<font color="#CC0000"><b>Four</b></font>
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ </pre>
+
+### Use of n flag with grep
+n flag is used for displaying the line number
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ grep -n &quot;Four&quot; grepUsage.txt 
+<font color="#4E9A06">4</font><font color="#06989A">:</font><font color="#CC0000"><b>Four</b></font> line of lines
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$</pre>
+
+### Use of c flag with grep
+c flag is used for displaying the matched number of lines
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ grep -cw &quot;line&quot; grepUsage.txt 
+7
+</pre>
+
+### Use of A flag with grep
+A flag is used for displaying lines after the match
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ grep -A3 &quot;Three&quot; grepUsage.txt 
+<font color="#CC0000"><b>Three</b></font> line of lines
+Four line of lines
+Five line of lines
+Six line of lines
+</pre>
+
+### Use of B flag with grep
+B flag is used for displaying lines after the match
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ grep -B2 &quot;Three&quot; grepUsage.txt 
+One line of lines
+Two line of lines
+<font color="#CC0000"><b>Three</b></font> line of lines
+</pre>
+
+### Use of C flag with grep
+C flag is used for displaying lines after and before the match
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ grep -C2 &quot;Three&quot; grepUsage.txt 
+One line of lines
+Two line of lines
+<font color="#CC0000"><b>Three</b></font> line of lines
+Four line of lines
+Five line of lines
+</pre>
 
