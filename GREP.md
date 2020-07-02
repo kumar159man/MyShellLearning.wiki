@@ -135,3 +135,25 @@ Four line of lines
 Five line of lines
 </pre>
 
+### Use of r flag with grep
+r flag is for recursive
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop</b></font>$ ls
+<font color="#3465A4"><b>docKerFile</b></font>  <font color="#3465A4"><b>gitDockerCourse</b></font>  <font color="#3465A4"><b>shellScripts</b></font>
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop</b></font>$ grep &quot;bash&quot; *
+grep: docKerFile: Is a directory
+grep: gitDockerCourse: Is a directory
+grep: shellScripts: Is a directory
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop</b></font>$ grep -r &quot;bash&quot; *
+<font color="#75507B">shellScripts/first.sh</font><font color="#06989A">:</font>#!/usr/bin/<font color="#CC0000"><b>bash</b></font>
+<font color="#75507B">shellScripts/third.sh</font><font color="#06989A">:</font>#!/usr/bin/<font color="#CC0000"><b>bash</b></font>
+<font color="#75507B">shellScripts/second.sh</font><font color="#06989A">:</font>#!/usr/bin/<font color="#CC0000"><b>bash</b></font>
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop</b></font>$ 
+</pre> 
+
+### Use of l flag with grep
+l flag will display the file name
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop</b></font>$ grep -rl &quot;bash&quot; *
+<font color="#75507B">shellScripts/first.sh</font>
+<font color="#75507B">shellScripts/third.sh</font>
+<font color="#75507B">shellScripts/second.sh</font>
+</pre>
