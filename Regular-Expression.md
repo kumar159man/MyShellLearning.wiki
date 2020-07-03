@@ -161,7 +161,8 @@ shweta 09707986865987
 <font color="#CC0000"><b>rocky 8123478562</b></font>
 </pre>
  
-### Character Group	Meaning
+```
+Character Group	 Meaning
 [:alnum:]	Alphanumeric
 [:cntrl:]	Control Character
 [:lower:]	Lower case character
@@ -174,3 +175,4 @@ shweta 09707986865987
 [:graph:]	Printable and visible characters
 [:punct:]	Punctuation
 [:xdigit:]	Extended Digit
+```
