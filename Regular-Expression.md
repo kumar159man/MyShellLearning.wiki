@@ -69,3 +69,48 @@ Oat
 <font color="#CC0000"><b>Oat</b></font>
 </pre>
 
+### Grab repeating characters
+Let's create a file 
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ cat regex.txt 
+bat
+rat
+0983207447284
+3984734327
+map
+43445
+64
+abcd
+</pre>
+Let's grab only numbers from the file
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ grep -E &quot;[0-9]+&quot; regex.txt 
+<font color="#CC0000"><b>0983207447284</b></font>
+<font color="#CC0000"><b>3984734327</b></font>
+<font color="#CC0000"><b>43445</b></font>
+<font color="#CC0000"><b>64</b></font>
+</pre>
+
+Let's grab valid mobile numbers from the file<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ cat regex.txt 
+1234567890
+9753747484
+9473930484749
+3847439204
+4747384748
+4847474747720
+44729567829034
+9999444444
+</pre>
+Valid mobile number consist of 10 digits
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ grep -wE &quot;[0-9]{10}&quot; regex.txt 
+<font color="#CC0000"><b>1234567890</b></font>
+<font color="#CC0000"><b>9753747484</b></font>
+<font color="#CC0000"><b>3847439204</b></font>
+<font color="#CC0000"><b>4747384748</b></font>
+<font color="#CC0000"><b>9999444444</b></font>
+</pre>
+Grab words which are more than 7 characters 
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ grep -wE &quot;[a-z]{8,}&quot; regex.txt 
+<font color="#CC0000"><b>aquafina</b></font>
+<font color="#CC0000"><b>watermellon</b></font>
+<font color="#CC0000"><b>pineapple</b></font>
+<font color="#CC0000"><b>mackbookpro</b></font>
+</pre>
