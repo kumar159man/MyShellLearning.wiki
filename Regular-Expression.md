@@ -136,8 +136,7 @@ Grab words which have no. of charecters between 6-9
 </pre>
 
 ### Meta characters
-* **\d** ->\d matches a digit (equal to [0-9])
-* **\w** ->\w matches any word character (equal to [a-zA-Z0-9_])
+**\w** ->\w matches any word character (equal to [a-zA-Z0-9_])
 * **\s** -> \s matches any whitespace character (equal to [\r\n\t\f\v ])
 * **\t** -> \t matches a tab character
 
@@ -162,3 +161,16 @@ shweta 09707986865987
 <font color="#CC0000"><b>rocky 8123478562</b></font>
 </pre>
  
+### Character Group	Meaning
+[:alnum:]	Alphanumeric
+[:cntrl:]	Control Character
+[:lower:]	Lower case character
+[:space:]	Whitespace
+[:alpha:]	Alphabetic
+[:digit:]	Digit
+[:print:]	Printable character
+[:upper:]	Upper Case Character
+[:blank:]	whitespace, tabs, etc.
+[:graph:]	Printable and visible characters
+[:punct:]	Punctuation
+[:xdigit:]	Extended Digit
