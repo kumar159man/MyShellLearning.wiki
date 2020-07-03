@@ -136,4 +136,29 @@ Grab words which have no. of charecters between 6-9
 </pre>
 
 ### Meta characters
+**\d** ->\d matches a digit (equal to [0-9])
 **\w** ->\w matches any word character (equal to [a-zA-Z0-9_])
+**\s** -> \s matches any whitespace character (equal to [\r\n\t\f\v ])
+**\t** -> \t matches a tab character
+
+Grab name and valid mobile number
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ cat regex.txt 
+manav 8765123467
+raj 9812345678
+rahul 7812345679
+saurav 7345690132
+ralph 8712345670
+rocky 8123478562
+shilpa 87676765744
+shweta 09707986865987
+</pre>
+
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ grep -wE &quot;\w+\s[0-9]{10}&quot; regex.txt 
+<font color="#CC0000"><b>manav 8765123467</b></font>
+<font color="#CC0000"><b>raj 9812345678</b></font>
+<font color="#CC0000"><b>rahul 7812345679</b></font>
+<font color="#CC0000"><b>saurav 7345690132</b></font>
+<font color="#CC0000"><b>ralph 8712345670</b></font>
+<font color="#CC0000"><b>rocky 8123478562</b></font>
+</pre>
+ 
