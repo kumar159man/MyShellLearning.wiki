@@ -136,10 +136,10 @@ Grab words which have no. of charecters between 6-9
 </pre>
 
 ### Meta characters
-**\d** ->\d matches a digit (equal to [0-9])
-**\w** ->\w matches any word character (equal to [a-zA-Z0-9_])
-**\s** -> \s matches any whitespace character (equal to [\r\n\t\f\v ])
-**\t** -> \t matches a tab character
+* **\d** ->\d matches a digit (equal to [0-9])
+* **\w** ->\w matches any word character (equal to [a-zA-Z0-9_])
+* **\s** -> \s matches any whitespace character (equal to [\r\n\t\f\v ])
+* **\t** -> \t matches a tab character
 
 Grab name and valid mobile number
 <pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ cat regex.txt 
