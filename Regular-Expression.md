@@ -134,3 +134,6 @@ Grab words which have no. of charecters between 6-9
 <font color="#CC0000"><b>pineapple</b></font>
 <font color="#CC0000"><b>chelsea</b></font>
 </pre>
+
+### Meta characters
+**\w** ->\w matches any word character (equal to [a-zA-Z0-9_])
