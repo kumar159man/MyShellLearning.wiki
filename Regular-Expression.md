@@ -126,3 +126,11 @@ chelsea
 <font color="#CC0000"><b>pineapple</b></font>
 <font color="#CC0000"><b>mackbookpro</b></font>
 </pre>
+
+Grab words which have no. of charecters between 6-9
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ grep -wE &quot;[a-z]{6,9}&quot; regex.txt 
+<font color="#CC0000"><b>mirinda</b></font>
+<font color="#CC0000"><b>aquafina</b></font>
+<font color="#CC0000"><b>pineapple</b></font>
+<font color="#CC0000"><b>chelsea</b></font>
+</pre>
