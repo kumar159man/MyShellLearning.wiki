@@ -157,3 +157,40 @@ l flag will display the file name
 <font color="#75507B">shellScripts/third.sh</font>
 <font color="#75507B">shellScripts/second.sh</font>
 </pre>
+
+### Use of f flag
+f flag is used to read the search string from a file
+Let's create a file search.txt 
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ cat search.txt 
+Three
+Seven
+Two
+</pre>
+Now let's use -f flag
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ grep -f search.txt grepUsage.txt
+<font color="#CC0000"><b>Two</b></font> line of lines
+<font color="#CC0000"><b>Three</b></font> line of lines
+<font color="#CC0000"><b>Seven</b></font> line of lines
+</pre>
+
+### Use of e flag
+e flag can be used to search multiple string 
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ grep -e &quot;Three&quot; -e &quot;Seven&quot; -e &quot;Two&quot; grepUsage.txt 
+<font color="#CC0000"><b>Two</b></font> line of lines
+<font color="#CC0000"><b>Three</b></font> line of lines
+<font color="#CC0000"><b>Seven</b></font> line of lines
+</pre>
+
+### Use of E flag
+E flag is used for patterns
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ grep -oE &quot;li(.*?)&quot; grepUsage.txt 
+<font color="#CC0000"><b>line of lines</b></font>
+<font color="#CC0000"><b>line of lines</b></font>
+<font color="#CC0000"><b>line of lines</b></font>
+<font color="#CC0000"><b>line of lines</b></font>
+<font color="#CC0000"><b>line of lines</b></font>
+<font color="#CC0000"><b>line of lines</b></font>
+<font color="#CC0000"><b>line of lines</b></font>
+<font color="#CC0000"><b>lines of lines</b></font>
+</pre>
+
