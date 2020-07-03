@@ -107,7 +107,19 @@ Valid mobile number consist of 10 digits
 <font color="#CC0000"><b>4747384748</b></font>
 <font color="#CC0000"><b>9999444444</b></font>
 </pre>
-Grab words which are more than 7 characters 
+Grab words which are more than 7 characters
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ cat regex.txt
+mirinda
+limca
+tom
+jerry
+pepsi
+aquafina
+watermellon
+pineapple
+mackbookpro
+chelsea
+</pre> 
 <pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ grep -wE &quot;[a-z]{8,}&quot; regex.txt 
 <font color="#CC0000"><b>aquafina</b></font>
 <font color="#CC0000"><b>watermellon</b></font>
