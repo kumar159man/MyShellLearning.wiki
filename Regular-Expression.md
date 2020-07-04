@@ -234,3 +234,50 @@ in above ` grep -oE "34?" regex.txt ` it will try to match 4 with one or 0 occur
 <font color="#CC0000"><b>344</b></font>
 <font color="#CC0000"><b>3444</b></font>
 </pre>
+
+### Usage of ^
+^ use to match the beginning of a string
+<pre><font color="#4E9A06"><b>yubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ cat regex.txt 
+apple
+anaconda
+icecream
+matchbox
+acer
+acronym
+aristocract
+tom
+jerry
+kinley
+bailley
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ grep -E &quot;^a&quot; regex.txt 
+<font color="#CC0000"><b>a</b></font>pple
+<font color="#CC0000"><b>a</b></font>naconda
+<font color="#CC0000"><b>a</b></font>cer
+<font color="#CC0000"><b>a</b></font>cronym
+<font color="#CC0000"><b>a</b></font>ristocract
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ 
+</pre>
+
+### Use of $
+$ use to match the end of a string
+Let's fetch the words which ends wit t
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ cat regex.txt 
+cat
+dog
+mat
+mouse
+dock
+rat
+bamboo
+mango
+hat
+icecream
+bat
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ grep -E &quot;t$&quot; regex.txt 
+ca<font color="#CC0000"><b>t</b></font>
+ma<font color="#CC0000"><b>t</b></font>
+ra<font color="#CC0000"><b>t</b></font>
+ha<font color="#CC0000"><b>t</b></font>
+ba<font color="#CC0000"><b>t</b></font>
+</pre>
+
