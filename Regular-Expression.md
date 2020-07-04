@@ -176,3 +176,51 @@ Character Group	 Meaning
 [:punct:]	Punctuation
 [:xdigit:]	Extended Digit
 ```
+
+### Usage of .
+. is used to match a character with anything
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ cat regex.txt 
+4555556
+4555557
+4555889
+45559999
+45558769
+4555508997
+455555098098879878
+4555557657890-987657890876879
+4555vdbjsnjsfdgdkjf
+4555fdsjghsdflksjgr@$32
+</pre>
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ grep -oE &quot;4555.&quot; regex.txt 
+<font color="#CC0000"><b>45555</b></font>
+<font color="#CC0000"><b>45555</b></font>
+<font color="#CC0000"><b>45558</b></font>
+<font color="#CC0000"><b>45559</b></font>
+<font color="#CC0000"><b>45558</b></font>
+<font color="#CC0000"><b>45555</b></font>
+<font color="#CC0000"><b>45555</b></font>
+<font color="#CC0000"><b>45555</b></font>
+<font color="#CC0000"><b>4555v</b></font>
+<font color="#CC0000"><b>4555f</b></font>
+</pre>
+
+### Usage of ?
+? Quantifier — Matches between zero and one times, as many times as possible, giving back as needed
+
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ cat regex.txt 
+341
+34a
+355
+36asd
+3adsdf
+3@#!$
+</pre><pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ grep -oE &quot;34?&quot; regex.txt 
+<font color="#CC0000"><b>34</b></font>
+<font color="#CC0000"><b>34</b></font>
+<font color="#CC0000"><b>3</b></font>
+<font color="#CC0000"><b>3</b></font>
+<font color="#CC0000"><b>3</b></font>
+<font color="#CC0000"><b>3</b></font>
+</pre>
+in above ` grep -oE "34?" regex.txt ` it will try to match 4 with one or 0 occurrence 
+
