@@ -91,3 +91,7 @@ Value of x is 18
 Value of y is 20
 Value of dog is Chelsea
 <font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ </pre>
+
+### shell script to install tomcat
+Applying these concepts and creating script for installing tomcat
+[tomcat installation script](https://github.com/kumar159man/MyShellLearning/blob/master/installTomcat.sh)
