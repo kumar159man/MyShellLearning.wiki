@@ -9,7 +9,7 @@ Manish
 Manish
 </pre>
 
-**read command is used to read variables from command line
+**read** command is used to read variables from command line
 
 ### Read input from a command line with prompt
 
