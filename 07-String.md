@@ -30,15 +30,12 @@ chelsea
 
 ### Commands dirname and basename
 dirname and basename commands are very important while working with paths
-dirname-> removes file name from directoy
-basename-> gives only file name
+* dirname-> removes file name from directoy
+* basename-> gives only file name
 
-<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ ls
-cut.txt  <font color="#4E9A06"><b>first.sh</b></font>  grepUsage.txt  regex.txt  search.txt  <font color="#4E9A06"><b>second.sh</b></font>  <font color="#4E9A06"><b>third.sh</b></font>  variables.txt
-<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ directer /home/myubuntu/Desktop/shellScripts
-directer: command not found
-<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ dirname /home/myubuntu/Desktop/shellScripts/cut.txt
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ dirname /home/myubuntu/Desktop/shellScripts/cut.txt
 /home/myubuntu/Desktop/shellScripts
 <font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ basename /home/myubuntu/Desktop/shellScripts/cut.txt
 cut.txt
 </pre>
+
