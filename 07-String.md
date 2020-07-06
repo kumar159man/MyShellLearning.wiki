@@ -70,3 +70,24 @@ e
 <pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ echo &quot;${c:2:3}&quot;
 els
 </pre>
+
+### Multi-line comments 
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ cat third.sh 
+#!/usr/bin/bash
+source ./variables.txt
+. ./first.sh
+echo &quot;Value of x is $x&quot;
+echo &quot;Value of y is $y&quot;
+echo &quot;Value of dog is $dog&quot;
+
+&lt;&lt;mycomment1
+echo &quot;Comment line1&quot;
+echo &quot;Comment line2&quot;
+echo &quot;Comment line3&quot;
+mycomment1
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ ./third.sh 
+Hello this is my first shell script
+Value of x is 18
+Value of y is 20
+Value of dog is Chelsea
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ </pre>
