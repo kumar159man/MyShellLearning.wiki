@@ -39,3 +39,10 @@ dirname and basename commands are very important while working with paths
 cut.txt
 </pre>
 
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ d=$(dirname /home/myubuntu/Desktop/shellScripts/cut.txt)
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ e=$(basename /home/myubuntu/Desktop/shellScripts/cut.txt)
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ echo &quot;$d&quot;
+/home/myubuntu/Desktop/shellScripts
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ echo &quot;$e&quot;
+cut.txt
+</pre>
