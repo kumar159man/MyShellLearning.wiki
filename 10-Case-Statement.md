@@ -1,6 +1,7 @@
 # Switch Case in bash scripting
 Let's write a shell script for calculator operation
 ```
+#!/usr/bin/bash
 read -p "Enter first number" num1
 read -p "Enter second number" num2
 echo "****************Menu for calculator********************"
@@ -31,6 +32,7 @@ esac
 Let's write another shell script to demonstrate regular expression in case statement
 
 ```
+#!/usr/bin/bash
 read -p "Enter a character" ch
 case $ch in
      [0-9])
