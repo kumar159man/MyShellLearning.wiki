@@ -141,8 +141,63 @@ Chelsea
 </pre>
 
 
+## Operators for file
 
+### Check whether a path/file is a directory 
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ pwd
+/home/myubuntu/Desktop/shellScripts
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ ls
+<font color="#4E9A06"><b>case1.sh</b></font>  <font color="#4E9A06"><b>case.sh</b></font>  <font color="#4E9A06"><b>cmdArg.sh</b></font>  cut.txt  <font color="#4E9A06"><b>first.sh</b></font>  grepUsage.txt  regex.txt  search.txt  <font color="#4E9A06"><b>second.sh</b></font>  <font color="#4E9A06"><b>third.sh</b></font>  variables.txt
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ [[ -d regex.txt ]]
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ echo $?
+1
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ [[ -d /home/myubuntu/Desktop/shellScripts/ ]]
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ echo $?
+0
+</pre>
 
+### Check whether a path/file is a file
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ pwd
+/home/myubuntu/Desktop/shellScripts
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ ls
+<font color="#4E9A06"><b>case1.sh</b></font>  <font color="#4E9A06"><b>case.sh</b></font>  <font color="#4E9A06"><b>cmdArg.sh</b></font>  cut.txt  <font color="#4E9A06"><b>first.sh</b></font>  grepUsage.txt  regex.txt  search.txt  <font color="#4E9A06"><b>second.sh</b></font>  <font color="#4E9A06"><b>third.sh</b></font>  variables.txt
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ [[ -f regex.txt ]]
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ echo $?
+0
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ [[ -f /home/myubuntu/Desktop/shellScripts/ ]]
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ echo $?
+1
+</pre>
 
+### Check whether a path/file exist or not
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ ls
+<font color="#4E9A06"><b>case1.sh</b></font>  <font color="#4E9A06"><b>case.sh</b></font>  <font color="#4E9A06"><b>cmdArg.sh</b></font>  cut.txt  <font color="#4E9A06"><b>first.sh</b></font>  grepUsage.txt  regex.txt  search.txt  <font color="#4E9A06"><b>second.sh</b></font>  <font color="#4E9A06"><b>third.sh</b></font>  variables.txt
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ [[ -e first.sh ]]
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ echo $?
+0
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ [[ -e frist.sh ]]
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ echo $?
+1
+</pre>
+
+### Check whether a file is readable
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ ls
+<font color="#4E9A06"><b>case1.sh</b></font>  <font color="#4E9A06"><b>case.sh</b></font>  <font color="#4E9A06"><b>cmdArg.sh</b></font>  cut.txt  <font color="#4E9A06"><b>first.sh</b></font>  grepUsage.txt  regex.txt  search.txt  <font color="#4E9A06"><b>second.sh</b></font>  <font color="#4E9A06"><b>third.sh</b></font>  variables.txt
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ [[ -r first.sh ]]
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ echo $?
+0
+</pre>
+
+### Check whether a file is writable
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ [[ -w first.sh ]]
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ echo $?
+0
+</pre>
+
+### Check whether a file is executable
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ [[ -x first.sh ]]
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ echo $?
+0
+</pre>
 
  
