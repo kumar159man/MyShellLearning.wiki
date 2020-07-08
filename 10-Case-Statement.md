@@ -1,0 +1,31 @@
+# Switch Case in bash scripting
+Let's write a shell script for calculator operation
+```
+read -p "Enter first number" num1
+read -p "Enter second number" num2
+echo "****************Menu for calculator********************"
+echo "For Addition enter +"
+echo "For Substraction enter -"
+echo "For Multiplication enter x"
+echo "For Division enter /"
+echo "*******************************************************"
+read -p "Enter the your option" opt
+case $opt in
+    +)
+        echo "Addition of $num1 and $num2 is $((num1+num2))"
+        ;;
+    -)
+        echo "Substraction of $num1 and $num2 is $((num1-num2))"
+        ;;
+    x)
+        echo "Multiplication of $num1 and $num2 is $((num1*num2))"
+        ;;
+    /)
+        echo "Division of $num1 and $num2 is $(bc<<< "scale=2; $num1/$num2")"
+        ;;
+    *)
+        echo "Invalid Choice"
+        ;;
+esac
+```
+Let's write another shell script to demonstrate regular expression in case statement
