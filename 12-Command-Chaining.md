@@ -56,3 +56,14 @@ djsf: command not found
 Wednesday 08 July 2020 03:27:03 PM IST
 </pre>
 
+
+### Clubbing Logical AND with Logical OR
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ ls
+<font color="#4E9A06"><b>case1.sh</b></font>  <font color="#4E9A06"><b>case.sh</b></font>  <font color="#4E9A06"><b>cmdArg.sh</b></font>  cut.txt  <font color="#4E9A06"><b>first.sh</b></font>  grepUsage.txt  regex.txt  search.txt  <font color="#4E9A06"><b>second.sh</b></font>  <font color="#4E9A06"><b>third.sh</b></font>  variables.txt
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ [[ -e first.sh ]] &amp;&amp; echo &quot;File is present&quot; || touch first.sh
+File is present
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ ^C
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ [[ -e first1.sh ]] &amp;&amp; echo &quot;File is present&quot; || touch first1.sh
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ ls
+<font color="#4E9A06"><b>case1.sh</b></font>  <font color="#4E9A06"><b>case.sh</b></font>  <font color="#4E9A06"><b>cmdArg.sh</b></font>  cut.txt  first1.sh  <font color="#4E9A06"><b>first.sh</b></font>  grepUsage.txt  regex.txt  search.txt  <font color="#4E9A06"><b>second.sh</b></font>  <font color="#4E9A06"><b>third.sh</b></font>  variables.txt
+</pre>
