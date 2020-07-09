@@ -1,6 +1,6 @@
 #  IF, IF-ELSE and ELIF Statements
 
-### IF statements
+### if statement
 Let's write a shell script 
 
 ```
@@ -14,7 +14,7 @@ then
 fi 
 ```
 
-### IF-ELSE statements
+### if-else statement
 
 ```
 #!/usr/bin/bash
