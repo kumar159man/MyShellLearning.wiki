@@ -96,7 +96,7 @@ else
 fi 
 ```
 
-Above script can be also writen with case statements
+Above script can be also writen with case statement and one command line argument
 ```
 #!/usr/bin/bash
 
