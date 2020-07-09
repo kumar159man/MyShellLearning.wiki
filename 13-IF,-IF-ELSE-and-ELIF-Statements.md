@@ -44,4 +44,54 @@ else
      echo "$num3 is greatest number among three"
 fi
 ```
+### Shell script for performing stop, status, start and restart apache2 server
+command to start,stop and restart the service requires sudo privilege. Through command `id -u` we can determine whether a script is having root privilege or not
+* `id -u` ->0 then it is running with root privilege
+```
+#!/usr/bin/bash
+check_priv=$(id -u)
+if [[ $check_priv -ne 0 ]]
+then
+     echo "This script can't be executed as it requires root privillege"
+     exit
+fi
 
+
+read -p "Enter the action to be performed " action
+
+
+if [[ $action == status ]]
+then
+      systemctl status apache2
+elif [[ $action == start ]]
+then
+     apache_status=$(systemctl status apache2 | grep "Active:"| awk '{print $2}')
+     if [[ $apache_status == "inactive" ]]
+     then
+           systemctl start apache2
+           apache_status=$(systemctl status apache2 | grep "Active:"| awk '{print $2}')
+           echo "Current status of Apache2 : $apache_status"
+     else
+           echo "Apache2 is already running"
+     fi
+elif [[ $action == restart ]]
+then
+     apache_status=$(systemctl status apache2 | grep "Active:"| awk '{print $2}')
+     systemctl restart apache2
+     apache_status=$(systemctl status apache2 | grep "Active:"| awk '{print $2}')
+     echo "Current status of Apache2 : $apache_status"
+elif [[ $action == stop ]]
+then
+     apache_status=$(systemctl status apache2 | grep "Active:"| awk '{print $2}')
+     echo "Current status of Apache2 server is $apache_status"
+     if [[ $apache_status == "inactive" ]]
+     then
+           echo "Apache2 server is not running"
+     else
+           systemctl stop apache2
+           apache_status=$(systemctl status apache2 | grep "Active:"| awk '{print $2}')
+           echo "Current status of Apache2 : $apache_status"
+     fi
+
+fi 
+```
