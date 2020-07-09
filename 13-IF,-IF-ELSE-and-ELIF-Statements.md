@@ -76,14 +76,12 @@ then
      fi
 elif [[ $action == restart ]]
 then
-     apache_status=$(systemctl status apache2 | grep "Active:"| awk '{print $2}')
      systemctl restart apache2
      apache_status=$(systemctl status apache2 | grep "Active:"| awk '{print $2}')
      echo "Current status of Apache2 : $apache_status"
 elif [[ $action == stop ]]
 then
      apache_status=$(systemctl status apache2 | grep "Active:"| awk '{print $2}')
-     echo "Current status of Apache2 server is $apache_status"
      if [[ $apache_status == "inactive" ]]
      then
            echo "Apache2 server is not running"
@@ -93,7 +91,67 @@ then
            echo "Current status of Apache2 : $apache_status"
      fi
 else
-     echo "Invalid choice"
+     echo "Invalid Choice"
 
 fi 
+```
+
+Above script can be also writen with case statements
+```
+#!/usr/bin/bash
+
+# This script will be for using Apache2 operations accepting command line arguments
+ root_priv=$(id -u)
+ no_args=($#)
+
+ if [[ $root_priv -ne 0 ]]
+ then
+      echo "This script requires  root privilege to run, Kindly use sudo and run the script"
+      exit
+ fi
+ 
+ if [[ $no_args -ne 1 ]]
+ then
+      echo "Pass one command line argument"
+      exit
+ fi
+ 
+ choice=$1
+ case $choice in
+        status)
+                 systemctl status apache2
+                 ;;
+        start)
+                 apache_status=$(systemctl status apache2 | grep "Active:"| awk '{print $2}')
+                 if [[ $apache_status == "inactive" ]]
+                 then
+                       systemctl start apache2
+                       apache_status=$(systemctl status apache2 | grep "Active:"| awk '{print $2}')
+                       echo "Current status of Apache2 : $apache_status"
+                 else
+                       echo "Apache2 is already running"
+                 fi
+                 ;;
+       restart)
+                 systemctl restart apache2
+                 apache_status=$(systemctl status apache2 | grep "Active:"| awk '{print $2}')
+                 echo "Current status of Apache2 : $apache_status"
+                 ;;
+
+       stop)
+                 apache_status=$(systemctl status apache2 | grep "Active:"| awk '{print $2}')
+                 if [[ $apache_status == "inactive" ]]
+                 then
+                      echo "Apache2 server is not running"
+                 else
+                      systemctl stop apache2
+                      apache_status=$(systemctl status apache2 | grep "Active:"| awk '{print $2}')
+                      echo "Current status of Apache2 : $apache_status"
+                 fi
+                 ;;
+
+       *)
+                 echo "Invalid Choice"
+                 ;; 
+ esac       
 ```
