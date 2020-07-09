@@ -92,6 +92,8 @@ then
            apache_status=$(systemctl status apache2 | grep "Active:"| awk '{print $2}')
            echo "Current status of Apache2 : $apache_status"
      fi
+else
+     echo "Invalid choice"
 
 fi 
 ```
