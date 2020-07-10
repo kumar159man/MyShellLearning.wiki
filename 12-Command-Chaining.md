@@ -67,3 +67,6 @@ File is present
 <font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ ls
 <font color="#4E9A06"><b>case1.sh</b></font>  <font color="#4E9A06"><b>case.sh</b></font>  <font color="#4E9A06"><b>cmdArg.sh</b></font>  cut.txt  first1.sh  <font color="#4E9A06"><b>first.sh</b></font>  grepUsage.txt  regex.txt  search.txt  <font color="#4E9A06"><b>second.sh</b></font>  <font color="#4E9A06"><b>third.sh</b></font>  variables.txt
 </pre>
+
+
+### Shell script for taking backup
