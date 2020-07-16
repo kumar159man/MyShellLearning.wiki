@@ -37,8 +37,8 @@ RUN apt-get install -y nginx
 CMD [&quot;echo&quot;,&quot;Image has been created&quot;]</pre>
 
 ### Output redirection
-> is used to write in a file
->> is used to append on an existing file
+* `>` is used to write in a file
+* `>>` is used to append on an existing file
 <pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/docKerFile</b></font>$ ls &gt; output.txt
 <font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/docKerFile</b></font>$ cat output.txt 
 Dockerfile
