@@ -127,8 +127,11 @@ t2.txt
 
 ### echo with -n flag
 n flag will not take the pointer in the new line
-<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/docKerFile</b></font>$ echo $PATH
-/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ echo &quot;Hello&quot;;echo &quot;World&quot;
+Hello
+World
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ echo -n &quot;Hello&quot;;echo &quot;World&quot;
+HelloWorld
 </pre>
 
 ### echo with -e flag
