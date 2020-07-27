@@ -1,5 +1,5 @@
 # FOR loop
-Basic shell script to demonstrate for loop
+### Basic shell script to demonstrate for loop
 ```
 #!/usr/bin/bash
 for i in 1 2 3 4 5
@@ -50,3 +50,24 @@ do
    fi 
 done   
 ```
+
+### C type FOR loop
+for loop to print even numbers from 1-100
+```
+#!/usr/bin/bash
+for((c=2;c<=100;c+=2))
+do
+   echo $c
+done
+```
+
+### Infinite for loop
+```
+#!/usr/bin/bash
+for((;;))
+do
+   echo "This one is infinite for loop"
+done
+```
+
+
