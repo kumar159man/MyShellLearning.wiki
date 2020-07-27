@@ -88,7 +88,7 @@ Argument list first arguments second argumentsclear
 echo $0
 echo $1
 echo $2
-**echo 0**
+echo $10
 echo &quot;Number of arguments $#&quot;
 echo &quot;Argument list $@&quot;
 echo &quot;Argument list $*&quot;
@@ -96,7 +96,7 @@ echo &quot;Argument list $*&quot;
 ./cmdArg.sh
 first
 second
-**first0**
+first0
 Number of arguments 10
 Argument list first second 3 4 5 6 7 8 9 10
 Argument list first second 3 4 5 6 7 8 9 10
@@ -107,7 +107,7 @@ Argument list first second 3 4 5 6 7 8 9 10
 echo $0
 echo $1
 echo $2
-**echo ${10}**
+echo ${10}
 echo &quot;Number of arguments $#&quot;
 echo &quot;Argument list $@&quot;
 echo &quot;Argument list $*&quot;
@@ -115,7 +115,7 @@ echo &quot;Argument list $*&quot;
 ./cmdArg.sh
 first
 second
-**10**
+10
 Number of arguments 10
 Argument list first second 3 4 5 6 7 8 9 10
 Argument list first second 3 4 5 6 7 8 9 10
