@@ -25,13 +25,13 @@ after giving shell type and script name press Ctrl+d
 
 Script ran and backup was created.
 
-** Listing queue
+**Listing queue**
 <pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/myShellScriptBackup</b></font>$ atq
 4	Tue Jul 28 03:00:00 2020 a myubuntu
 5	Tue Jul 28 03:15:00 2020 a myubuntu
 </pre>
 
-** Remove a job
+**Remove a job**
 <pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/myShellScriptBackup</b></font>$ atq
 4	Tue Jul 28 03:00:00 2020 a myubuntu
 5	Tue Jul 28 03:15:00 2020 a myubuntu
