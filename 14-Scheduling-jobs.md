@@ -107,7 +107,7 @@ threshold_mem=4700
 current_mem_usage=$(free -mt | grep -E "Total:" | awk '{print $4}')
 if [[ current_mem_usage -lt threshold_mem ]]
 then
-     echo "Current Memory is $current_mem_usage" | mail -s "Memory Usage $(date)" $to
+     echo "Current Memory is $current_mem_usage" | /usr/bin/mail -s "Memory Usage $(date)" $to
 fi
 ```
 Run this as cron job wit * * * * * memoryAlet.sh
