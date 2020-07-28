@@ -122,5 +122,89 @@ do
 done
 ```
 
+### Difference between $* and $@
 
+Let's have a simple script
+```
+#!/usr/bin/bash
+echo "This will demonstrate \$*"
+for args in $*
+do
+   echo $args
+done
+
+echo "This will demonstrate \$@"
+for args in $@
+do
+   echo $args
+done
+```
+First data set
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ ./diffcmdArgs.sh one two three four 
+This will demonstrate $*
+one
+two
+three
+four
+This will demonstrate $@
+one
+two
+three
+four
+</pre>
+
+Second data set
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ ./diffcmdArgs.sh one two three four &quot;a b&quot; &quot;1 2&quot;
+This will demonstrate $*
+one
+two
+three
+four
+a
+b
+1
+2
+This will demonstrate $@
+one
+two
+three
+four
+a
+b
+1
+2
+</pre>
+
+Both operations are same but whatever is under " " is taken as separate arguments
+
+Let's modify the script and run with same dataset
+
+```
+#!/usr/bin/bash
+echo "This will demonstrate \$*"
+for args in "$*"
+do
+   echo $args
+done
+
+echo "This will demonstrate \$@"
+for args in "$@"
+do
+   echo $args
+done
+```
+Now Let's run the above script with same arguments
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ ./diffcmdArgs.sh one two three four &quot;a b&quot; &quot;1 2&quot;
+This will demonstrate $*
+one two three four a b 1 2
+This will demonstrate $@
+one
+two
+three
+four
+a b
+1 2
+</pre>
+
+**"$@"** will give exact command line arguments **"$*"** will convert every command line arguments to one command line arguments
 
