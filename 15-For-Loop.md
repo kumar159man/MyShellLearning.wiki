@@ -70,4 +70,57 @@ do
 done
 ```
 
+### Usage of for loop to iterate with command line arguments
+```
+#!/usr/bin/bash
+if [[ $# -eq 0 ]]
+then
+     echo "Please provide one command line arguments"
+     exit 1
+fi
+     
+for args in $*
+do
+   echo $args
+done
+```
+For accessing command line arguments $@ also can be used instead of $*
+
+### Shell script to install multiple packages in ubuntu
+```
+#!/usr/bin/bash
+if [[ $(id -u) -eq 0 ]]
+then
+     echo "You are running this script with root privillages"
+else
+     echo "Please run this script with root privillege"
+     exit 1
+fi
+
+if [[ $# -eq 0 ]]
+then
+     echo "Please pass the name of packages as command line arguments"
+     exit 2
+fi
+ 
+ 
+for pkgs in $*
+do
+   if which $pkgs &> /dev/null
+   then
+        echo "Package is already present"
+   else
+        echo "Installing Package......."
+        apt install $pkgs -y &> /dev/null
+        if [[ $? -eq 0 ]]
+        then
+             echo "Sucessfully installed $pkgs"
+        else
+             echo "There was some issue while installation of $pkgs"
+        fi
+   fi  
+done
+```
+
+
 
