@@ -59,3 +59,11 @@ This is third line
 This is fourth line
 </pre>
 
+* Reading a file another way
+```
+#!/usr/bin/bash
+cat file.txt |while read file
+do
+  echo $file
+done
+```
