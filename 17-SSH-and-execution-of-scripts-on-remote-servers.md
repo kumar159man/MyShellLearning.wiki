@@ -209,3 +209,26 @@ Swap:             0           0           0
 --------------------------------------------------
 </pre>
 
+### Shell script to execute different commands with different user
+```
+#!/usr/bin/bash
+while read ip usrname cmds
+do
+   echo "Executing command on $ip"
+   ssh -o StrictHostKeyChecking=no $usrname@$ip "$cmds"
+   echo "---------------------------------------------"
+done < inventory.txt
+```
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ cat inventory.txt 
+3.129.21.117 myuser date
+18.220.89.137 myubuntu whoami
+</pre>
+
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ ./diffCmd_user_server.sh 
+Executing command on 3.129.21.117
+Thu Jul 30 07:34:57 UTC 2020
+---------------------------------------------
+Executing command on 18.220.89.137
+myubuntu
+---------------------------------------------
+</pre>
