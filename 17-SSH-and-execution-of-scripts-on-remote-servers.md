@@ -118,7 +118,7 @@ Thu Jul 30 04:34:40 UTC 2020
 If we want to run commands like top then we need to use t flag
 
 <pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ ssh -o StrictHostKeyChecking=no myubuntu@18.217.208.222 &quot;top&quot;
-TERM environment variable not set.</pre>clea
+TERM environment variable not set.</pre>
 
 <pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ ssh -t -o StrictHostKeyChecking=no myubuntu@18.217.208.222 &quot;top&quot;
 </pre>
