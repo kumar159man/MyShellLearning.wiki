@@ -83,4 +83,94 @@ Run &quot;sudo yum update&quot; to apply all updates.
 [myubuntu@ip-172-31-34-155 ~]$ </pre>
 
 
+### Execution of commands on remote server
+One way is to manually ssh into the server and execute the command. Other way is with help of ssh command. When you connect to a remote server for the first time it asks to add the fingure print to known host. Let's disable it through **-o StrictHostKeyChecking=no** flag.
+
+* Execute command
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ ssh -o StrictHostKeyChecking=no myubuntu@18.217.208.222 &quot;whoami&quot;
+myubuntu
+</pre>
+* Execute multiple command
+
+myubuntu@myubuntu-VirtualBox:~$ ssh -o StrictHostKeyChecking=no myubuntu@18.217.208.222 "whoami;date;uptime"
+myubuntu
+Thu Jul 30 04:28:45 UTC 2020
+ 04:28:45 up 41 min,  2 users,  load average: 0.00, 0.00, 0.00
+
+* storing the command output to a variable
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ var1=$(ssh -o StrictHostKeyChecking=no myubuntu@18.217.208.222 &quot;whoami;date;uptime&quot;)
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ echo $var1
+myubuntu Thu Jul 30 04:31:06 UTC 2020 04:31:06 up 44 min, 2 users, load average: 0.04, 0.04, 0.01
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ </pre>
+
+
+* write command output to a file
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ ssh -o StrictHostKeyChecking=no myubuntu@18.217.208.222 &quot;whoami;date;uptime&quot; &gt; t1.txt
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ ls
+<font color="#3465A4"><b>Desktop</b></font>  <font color="#3465A4"><b>Documents</b></font>  <font color="#3465A4"><b>Downloads</b></font>  get-docker.sh  <font color="#3465A4"><b>Music</b></font>  <font color="#3465A4"><b>Pictures</b></font>  <font color="#3465A4"><b>Public</b></font>  t1.txt  <font color="#3465A4"><b>Templates</b></font>  <font color="#3465A4"><b>Videos</b></font>
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ cat t1.txt 
+myubuntu
+Thu Jul 30 04:34:40 UTC 2020
+ 04:34:40 up 47 min,  2 users,  load average: 0.00, 0.01, 0.00
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ 
+</pre>
+* t flag
+If we want to run commands like top then we need to use t flag
+
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ ssh -o StrictHostKeyChecking=no myubuntu@18.217.208.222 &quot;top&quot;
+TERM environment variable not set.</pre>clea
+
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ ssh -t -o StrictHostKeyChecking=no myubuntu@18.217.208.222 &quot;top&quot;
+</pre>
+<pre>top - 04:38:10 up 51 min,  3 users,  load average: 0.00, 0.00, 0.00
+Tasks:<b>  92 </b>total,<b>   1 </b>running,<b>  55 </b>sleeping,<b>   0 </b>stopped,<b>   0 </b>zombie
+%Cpu(s):<b>  0.0 </b>us,<b>  0.3 </b>sy,<b>  0.0 </b>ni,<b> 99.7 </b>id,<b>  0.0 </b>wa,<b>  0.0 </b>hi,<b>  0.0 </b>si,<b>  0.0 </b>st
+KiB Mem :<b>  1006948 </b>total,<b>   705584 </b>free,<b>    82288 </b>used,<b>   219076 </b>buff/cache
+KiB Swap:<b>        0 </b>total,<b>        0 </b>free,<b>        0 </b>used.<b>   780188 </b>avail Mem 
+
+<span style="background-color:#FFFFFF"><font color="#300A24">  PID USER      PR  NI    VIRT    RES    SHR S %CPU %MEM     TIME+ COMMAND                                                                                                                                 </font></span>
+    1 root      20   0   43548   5312   3988 S  0.0  0.5   0:01.50 systemd                                                                                                                                 
+    2 root      20   0       0      0      0 S  0.0  0.0   0:00.00 kthreadd                                                                                                                                
+    4 root       0 -20       0      0      0 I  0.0  0.0   0:00.00 kworker/0:0H                                                                                                                            
+    5 root      20   0       0      0      0 I  0.0  0.0   0:00.01 kworker/u30:0                                                                                                                           
+    6 root       0 -20       0      0      0 I  0.0  0.0   0:00.00 mm_percpu_wq                                                                                                                            
+    7 root      20   0       0      0      0 S  0.0  0.0   0:00.10 ksoftirqd/0                                                                                                                             
+    8 root      20   0       0      0      0 I  0.0  0.0   0:00.14 rcu_sched                                                                                                                               
+    9 root      20   0       0      0      0 I  0.0  0.0   0:00.00 rcu_bh                                                                                                                                  
+   10 root      rt   0       0      0      0 S  0.0  0.0   0:00.00 migration/0                                                                                                                             
+   11 root      rt   0       0      0      0 S  0.0  0.0   0:00.00 watchdog/0                                                                                                                              
+   12 root      20   0       0      0      0 S  0.0  0.0   0:00.00 cpuhp/0                                                                                                                                 
+   14 root      20   0       0      0      0 S  0.0  0.0   0:00.00 kdevtmpfs                                                                                                                               
+   15 root       0 -20       0      0      0 I  0.0  0.0   0:00.00 netns                                                                                                                                   
+   21 root      20   0       0      0      0 S  0.0  0.0   0:00.00 xenbus                                                                                                                                  
+   22 root      20   0       0      0      0 S  0.0  0.0   0:00.01 xenwatch                                                                                                                                
+  172 root      20   0       0      0      0 S  0.0  0.0   0:00.00 khungtaskd                                                                                                                              
+  173 root      20   0       0      0      0 S  0.0  0.0   0:00.00 oom_reaper                                                                                                                              
+  174 root       0 -20       0      0      0 I  0.0  0.0   0:00.00 writeback                                                                                                                               
+  176 root      20   0       0      0      0 S  0.0  0.0   0:00.00 kcompactd0                                                                                                                              
+  177 root      25   5       0      0      0 S  0.0  0.0   0:00.00 ksmd                                                                                                                                    
+  178 root      39  19       0      0      0 S  0.0  0.0   0:00.00 khugepaged                                                                                                                              
+  179 root       0 -20       0      0      0 I  0.0  0.0   0:00.00 crypto                                                                                                                                  
+  180 root       0 -20       0      0      0 I  0.0  0.0   0:00.00 kintegrityd                                                                                                                             
+  182 root       0 -20       0      0      0 I  0.0  0.0   0:00.00 kblockd                                                                                                                                 
+  535 root       0 -20       0      0      0 I  0.0  0.0   0:00.00 md                                                                                                                                      
+  538 root       0 -20       0      0      0 I  0.0  0.0   0:00.00 edac-poller                                                                                                                             
+  543 root       0 -20       0      0      0 I  0.0  0.0   0:00.00 watchdogd                                                                                                                               
+  684 root      20   0       0      0      0 S  0.0  0.0   0:00.01 kauditd                                                                                                                                 
+  690 root      20   0       0      0      0 S  0.0  0.0   0:00.00 kswapd0                                                                                                                                 
+  822 root       0 -20       0      0      0 I  0.0  0.0   0:00.00 kthrotld                                                                                                                                
+  872 root       0 -20       0      0      0 I  0.0  0.0   0:00.00 kstrp                                                                                                                                   
+  900 root       0 -20       0      0      0 I  0.0  0.0   0:00.00 ipv6_addrconf                                                                                                                           
+ 1735 root       0 -20       0      0      0 I  0.0  0.0   0:00.00 ata_sff                                                                                                                                 
+ 1752 root      20   0       0      0      0 S  0.0  0.0   0:00.00 scsi_eh_0                                                                                                                               
+ 1753 root       0 -20       0      0      0 I  0.0  0.0   0:00.00 scsi_tmf_0                                                                                                                              
+ 1757 root      20   0       0      0      0 S  0.0  0.0   0:00.00 scsi_eh_1                                                                                                                               
+ 1759 root       0 -20       0      0      0 I  0.0  0.0   0:00.00 scsi_tmf_1                                                                                                                              
+ 1762 root      20   0       0      0      0 I  0.0  0.0   0:00.02 kworker/u30:2                                                                                                                           
+ 1853 root       0 -20       0      0      0 I  0.0  0.0   0:00.00 xfsalloc                                                                                                                                
+ 1854 root       0 -20       0      0      0 I  0.0  0.0   0:00.00 xfs_mru_cache                                                                                                                           
+ 1856 root       0 -20       0      0      0 I  0.0  0.0   0:00.00 xfs-buf/xvda1                                                                                                                           
+ 1857 root       0 -20       0      0      0 I  0.0  0.0   0:00.00</pre>
+
+
 
