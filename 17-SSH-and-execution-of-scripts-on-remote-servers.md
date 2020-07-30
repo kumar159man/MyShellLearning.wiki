@@ -173,4 +173,39 @@ KiB Swap:<b>        0 </b>total,<b>        0 </b>free,<b>        0 </b>used.<b> 
  1857 root       0 -20       0      0      0 I  0.0  0.0   0:00.00</pre>
 
 
+### Shell script to run multiple commands on multiple remote server
+```
+#!/usr/bin/bash
+# This shell script will execute multiple commands on multiple servers
+for server in 18.218.183.234 3.135.183.52
+do
+   echo "Command is being executed on $server"
+   for cmds in whoami date "free -m"
+   do      
+      ssh -o StrictHostKeyChecking=no myubuntu@$server "$cmds"
+      echo "--------------------------------------------------"
+
+   done
+done
+```
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ ./mulCmdMulServer.sh 
+Command is being executed on 18.218.183.234
+myubuntu
+--------------------------------------------------
+Thu Jul 30 06:09:44 UTC 2020
+--------------------------------------------------
+              total        used        free      shared  buff/cache   available
+Mem:            983          57         765           0         159         791
+Swap:             0           0           0
+--------------------------------------------------
+Command is being executed on 3.135.183.52
+myubuntu
+--------------------------------------------------
+Thu Jul 30 06:09:56 UTC 2020
+--------------------------------------------------
+              total        used        free      shared  buff/cache   available
+Mem:            983          65         565           0         351         780
+Swap:             0           0           0
+--------------------------------------------------
+</pre>
 
