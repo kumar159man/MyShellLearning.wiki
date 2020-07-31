@@ -19,7 +19,7 @@ Value of x outside the function is :10
 
 ### changing the scope of the variable as local
 In order to limit the scope of the variable to local then local keyword is used. local keyword can be only be used inside a function
-'''
+```
 #!/usr/bin/bash
 
 sample()
