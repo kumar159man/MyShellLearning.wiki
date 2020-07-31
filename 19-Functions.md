@@ -54,7 +54,7 @@ Output
 ./func1.sh: line 4: add: command not found
 </pre>
 
-# Returning a value from a function
+### Returning a value from a function
 * One way to return using echo
 ```
 #!/usr/bin/bash
@@ -111,6 +111,30 @@ echo $y
 ./func1.sh: line 7: return: Shell: numeric argument required
 2
 </pre>
+
+### Passing arguments to a function
+```
+#!/usr/bin/bash
+add()
+{
+  num1=$1
+  num2=$2
+  sum=$(($num1+$num2))
+  echo $sum
+}
+
+x=15
+y=10
+add $x $y
+add 12 10
+```
+Output
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ ./func2.sh 
+25
+22
+</pre>
+
+
 
 
 
