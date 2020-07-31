@@ -67,3 +67,76 @@ do
   echo $file
 done
 ```
+
+### while with IFS
+By default IFS(Internal Field Separator) is space
+Let's work on this file
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ cat inventory.txt 
+3.129.21.117 myuser date
+18.220.89.137 myubuntu whoami
+</pre>
+
+Shell script
+```
+#!/usr/bin/bash
+cat inventory.txt | while read f1 f2 f3
+do
+   echo $f1
+   echo $f2
+   echo $f3
+done
+```
+Output
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ ./while3.sh 
+3.129.21.117
+myuser
+date
+18.220.89.137
+myubuntu
+whoami
+</pre>
+
+In the above file separator was a space. Now let's work on comma separated file
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ cat inventory.txt 
+3.129.21.117,myuser,date
+18.220.89.137,myubuntu,whoami
+</pre>
+ 
+```
+#!/usr/bin/bash
+cat inventory.txt | while read f1 f2 f3
+do
+   echo $f1
+   echo $f2
+   echo $f3
+done
+```
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ ./while3.sh 
+3.129.21.117,myuser,date
+
+
+18.220.89.137,myubuntu,whoami
+</pre>
+
+field is not identified so all the lines gets displayed
+
+```
+#!/usr/bin/bash
+old_IFS=$IFS
+cat inventory.txt | while IFS="," read f1 f2 f3
+do
+   echo $f1
+   echo $f2
+   echo $f3
+done
+#$IFS=$old_IFS
+```
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ ./while3.sh 
+3.129.21.117
+myuser
+date
+18.220.89.137
+myubuntu
+whoami
+</pre>
+
