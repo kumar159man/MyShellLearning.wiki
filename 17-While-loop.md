@@ -122,14 +122,13 @@ field is not identified so all the lines gets displayed
 
 ```
 #!/usr/bin/bash
-old_IFS=$IFS
 cat inventory.txt | while IFS="," read f1 f2 f3
 do
    echo $f1
    echo $f2
    echo $f3
 done
-#$IFS=$old_IFS
+unset IFS
 ```
 <pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ ./while3.sh 
 3.129.21.117
@@ -140,3 +139,22 @@ myubuntu
 whoami
 </pre>
 
+unset IFS will leave the IFS to default
+
+If you see the file consist of 3 fields if we try to get 2 fields then the second field gets clubbed with 3 field
+```
+#!/usr/bin/bash
+cat inventory.txt | while IFS="," read f1 f2
+do
+   echo $f1
+   echo $f2
+done
+unset IFS
+```
+Output
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ ./while3.sh 
+3.129.21.117
+myuser,date
+18.220.89.137
+myubuntu,whoami
+</pre>
