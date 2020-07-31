@@ -54,4 +54,66 @@ Output
 ./func1.sh: line 4: add: command not found
 </pre>
 
+# Returning a value from a function
+* One way to return using echo
+```
+#!/usr/bin/bash
+
+#Define a function
+function add
+{
+   num1=5
+   num2=10
+   sum=$(($num1+$num2))
+   echo $sum
+}
+
+y=$(add)
+echo $y
+```
+* using return command
+```
+#!/usr/bin/bash
+
+#Define a function
+function add
+{
+   num1=5
+   num2=10
+   sum=$(($num1+$num2))
+   return $sum
+}
+
+add
+y=$?
+echo $y
+```
+Output
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ ./func1.sh 
+15
+</pre>
+ This method won't hold good for strings
+```
+#!/usr/bin/bash
+
+#Define a function
+function printString
+{
+   s="Shell"
+   return $s
+}
+
+printString
+y=$?
+echo $y
+```
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/shellScripts</b></font>$ ./func1.sh 
+./func1.sh: line 7: return: Shell: numeric argument required
+2
+</pre>
+
+
+
+
+
 
