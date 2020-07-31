@@ -61,7 +61,7 @@ Value of x outside the function is :
 </pre>
 
 * Use return to access local variable
- ```
+```
 #!/usr/bin/bash
 
 sample()
